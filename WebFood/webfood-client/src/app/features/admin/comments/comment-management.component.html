@@ -1,0 +1,79 @@
+<div class="comment-management">
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="material-icons">search</span>
+      <input 
+        type="text" 
+        placeholder="Tìm kiếm comment..." 
+        [(ngModel)]="searchTerm"
+        (input)="filterComments()"
+      />
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">
+      <span class="material-icons spin">refresh</span>
+      <p>Đang tải...</p>
+    </div>
+  } @else {
+    <div class="comments-list">
+      @for (comment of filteredComments(); track comment.id) {
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="user-info">
+              <span class="material-icons">account_circle</span>
+              <span class="username">{{ comment.user.username }}</span>
+            </div>
+            <span class="date">{{ formatDate(comment.createdAt) }}</span>
+          </div>
+          <div class="comment-content">
+            <p>{{ comment.content }}</p>
+          </div>
+          <div class="comment-footer">
+            <a [href]="'/posts/' + comment.post.id" target="_blank" class="post-link">
+              <span class="material-icons">article</span>
+              {{ comment.post.title }}
+            </a>
+            <button class="btn-delete" (click)="confirmDelete(comment)">
+              <span class="material-icons">delete</span>
+              Xóa
+            </button>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty">
+          <span class="material-icons">chat_bubble_outline</span>
+          <p>Không có comment nào</p>
+        </div>
+      }
+    </div>
+
+    <div class="pagination">
+      <button [disabled]="currentPage() === 1" (click)="changePage(currentPage() - 1)">
+        <span class="material-icons">chevron_left</span>
+      </button>
+      <span>Trang {{ currentPage() }} / {{ totalPages() }}</span>
+      <button [disabled]="currentPage() >= totalPages()" (click)="changePage(currentPage() + 1)">
+        <span class="material-icons">chevron_right</span>
+      </button>
+    </div>
+  }
+
+  <!-- Delete Modal -->
+  @if (showDeleteModal()) {
+    <div class="modal-overlay" (click)="closeDeleteModal()">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <h3>Xác nhận xóa</h3>
+        <p>Bạn có chắc muốn xóa comment này?</p>
+        <div class="comment-preview">
+          "{{ selectedComment()?.content }}"
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" (click)="closeDeleteModal()">Hủy</button>
+          <button class="btn-confirm-delete" (click)="deleteComment()">Xóa</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

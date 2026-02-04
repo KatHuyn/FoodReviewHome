@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="WebFood/WebFood.csproj" />
+  <Folder Name="/webfood-client/">
+    <File Path="webfood-client/package.json" />
+    <File Path="webfood-client/angular.json" />
+    <File Path="webfood-client/README.md" />
+  </Folder>
+</Solution>
